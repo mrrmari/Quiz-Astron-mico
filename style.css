@@ -1,0 +1,211 @@
+/* FONTE */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap');
+
+/* TÍTULOS */
+h1,
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+
+}
+
+h1 {
+    font-size: 40px;
+    text-shadow: 0 0 10px #4da6ff;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    animation: brilho 2s infinite alternate;
+}
+
+@keyframes brilho {
+    from {
+        text-shadow: 0 0 10px #4da6ff;
+    }
+
+    to {
+        text-shadow: 0 0 30px #4da6ff, 0 0 60px #4da6ff;
+    }
+}
+
+h3 {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* BOTÃO */
+button {
+    background-color: rgb(44, 82, 197);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    padding: 8px;
+    display: block;
+    margin: 20px auto;
+    transition: 0.3s;
+}
+
+/*MUDAR A COR DO BOTÃO AO PASSAR O MOUSE*/
+button:hover {
+    background-color: rgb(38, 87, 136);
+    cursor: pointer;
+}
+
+/*BOTÃO DE RESPOSTA*/
+.btn-resposta {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: #e60588;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/*MUDAR A COR DO BOTÃO DE RESPOSTA AO PASSAR O MOUSE*/
+.btn-resposta:hover {
+    background-color: #cf4d99;
+}
+
+/*INTERAÇÃO AO CLICAR NO BOTÃO*/
+.btn-resposta:active {
+    background-color: #6d1349;
+    transform: scale(0.9);
+    box-shadow: 0 0 20px #e60588;
+}
+
+/* FUNDO DO O SITE */
+body {
+    min-height: 100vh;
+    background: linear-gradient(270deg, #021443, #050b2e, #1a0b3a);
+    background-size: 600% 600%;
+    animation: fundoAnimado 15s ease infinite;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+@keyframes fundoAnimado {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/*FUNDO ESTRELADO*/
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.3;
+    z-index: -1;
+    animation: estrelas 50s linear infinite;
+}
+
+@keyframes estrelas {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-1000px);
+    }
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/*CADA "CAIXA"*/
+section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(77, 166, 255, 0.3);
+    border-radius: 12px;
+
+    box-shadow: 0 0 10px #4da6ff;
+
+    padding: 20px;
+    padding-bottom: 60px;
+
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/*CRESCER VISUALMENTE AO PASSAR O MOUSE*/
+section:hover {
+    background-color: #1a022a;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+/*TIPO DE BOTÃO RADIO*/
+input[type="radio"] {
+    /*remove o botão radio padrão*/
+    display: none;
+}
+
+/*BOTÃO DE RESPOSTA*/
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/*EFEITO AO PASSAR O MOUSE*/
+label:hover {
+    background-color: rgba(77, 166, 255, 0.2);
+    transform: translateX(5px);
+}
+
+label::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid #46a6ff;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+input[type="radio"]:checked+label::before {
+    background-color: #4da6ff;
+    box-shadow: 0 0 8px #4da6ff;
+}
+
+/*RODAPÉ*/
+footer {
+    font-family: 'Inter', sans-serif;
+    margin-top: 40px;
+    opacity: 0.7;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+}
